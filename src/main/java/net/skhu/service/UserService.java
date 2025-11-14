@@ -1,39 +1,31 @@
 package net.skhu.service;
-import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
+import java.util.Optional;
+import net.skhu.domain.Department;
 import net.skhu.domain.User;
-import net.skhu.model.UserRegistrationModel;
 import net.skhu.repository.DepartmentRepository;
 import net.skhu.repository.UserRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 public class UserService {
-	
-	@Autowired UserRepository userRepository;
-	@Autowired DepartmentRepository departmentRepository;
-	
-	public List<User> findAll() {
-		return userRepository.findAll();
+
+	private final UserRepository userRepository;
+	private final DepartmentRepository departmentRepository;
+
+	public UserService(UserRepository userRepository,
+					   DepartmentRepository departmentRepository) {
+		this.userRepository = userRepository;
+		this.departmentRepository = departmentRepository;
 	}
-	
-	public User createEntity(UserRegistrationModel userModel) {
-		User user = new User();
-		user.setId(Integer.parseInt(userModel.getId()));
-		user.setName(userModel.getName());
-		user.setPassword(userModel.getPw());
-		user.setEmail(userModel.getEmail());
-		user.setHp(userModel.getHp());
-		user.setGrade(userModel.getGrade());
-		user.setDepartment(departmentRepository.getOne(userModel.getDepartmentId()));
-		user.setAgree(userModel.getAgree());
-		return user;
+
+	@Transactional
+	public User register(User user, Long departmentId) {
+		if (departmentId != null) {
+			Optional<Department> dept = departmentRepository.findById(departmentId);
+			dept.ifPresent(user::setDepartment);
+		}
+		return userRepository.save(user);
 	}
-	
-	public void save(UserRegistrationModel userModel) {
-		User user = createEntity(userModel);
-		userRepository.save(user);
-	}
-	
 }
