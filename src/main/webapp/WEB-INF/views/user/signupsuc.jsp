@@ -102,7 +102,7 @@
 		</tr>
 		<tr>
 		<td id="td0"><strong>연락처</strong></td>
-		<td><input type="hidden" name="hp" value=${user.hp}>${user.hp}</td>
+		<td><input type="hidden" name="phone" value=${user.phone}>${user.phone}</td>
 		</tr>
 		<tr>
 		<td id="td0"><strong>학년</strong></td>
@@ -116,7 +116,7 @@
 		<td id="td1" colspan="2">위의 정보로 회원가입을 신청합니다</td>
 		</tr>
 		<tr>
-		<td id="td0"><input type="hidden" name="password" value=${user.password}><strong>확인</strong></td>
+		<td id="td0"><input type="hidden" name="password" value=${user.passwordHash.subString(0,2)}><strong>확인</strong></td>
 		<td>
 		<input type="hidden" name="agree" value=${user.agree}>
 		<button type="submit" name="confirm" value="1" formmethod="post" style="color:#777">예</button>

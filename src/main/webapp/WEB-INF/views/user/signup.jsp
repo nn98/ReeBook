@@ -137,7 +137,7 @@ https: //coding-factory.tistory.com /187-->
 							<td id="box2" class="dv_fieldheader" style="color: #fff">연락처</td>
 							<td id="box3">
 								<input type="text" name="user_hp" onKeyup="inputPhoneNumber(this);"
-								size="20" autocomplete="on" maxlength="13" value=${ user.hp.equals("D")?"":user.hp }><!-- style="text-align:center;" -->
+								size="20" autocomplete="on" maxlength="13" value=${ user.phone.equals("D")?"":user.hp }><!-- style="text-align:center;" -->
 							</td>
 							<td id="box3"><font color="#f66">- 없이 입력</font></td>
 						</tr>

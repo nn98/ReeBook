@@ -290,7 +290,7 @@
 						</tr>
 						<tr>
 							<td id="td00"><span id="span00">핸드폰</span></td>
-							<td id="td0"><span id="span0">${ loginuser.hp }</span></td>
+							<td id="td0"><span id="span0">${ loginuser.phone }</span></td>
 						</tr>
 						<tr>
 							<td id="td00"><span id="span00">학년</span></td>
